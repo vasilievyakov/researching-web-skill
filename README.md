@@ -135,13 +135,12 @@ You need these MCP servers configured in Claude Code:
 {
   "mcpServers": {
     "exa": {
-      "command": "npx",
-      "args": ["-y", "@anthropic/mcp-exa"],
-      "env": { "EXA_API_KEY": "your-key" }
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp"
     },
     "tabstack": {
       "command": "npx",
-      "args": ["-y", "@anthropic/mcp-tabstack"],
+      "args": ["-y", "@tabstack/mcp@latest"],
       "env": { "TABSTACK_API_KEY": "your-key" }
     }
   }
@@ -257,7 +256,7 @@ The skill auto-detects query type and selects the best approach:
 | "what is", "when" | 1-2 | Exa only, quick answer |
 | "how to" | 2-3 | Exa only, step-by-step |
 | Complex topic | 3-5 | Hybrid, full report |
-| Code/API question | 1-2 | `get_code_context_exa` |
+| Code/API question | 1-2 | Exa only, official docs first |
 
 ---
 
