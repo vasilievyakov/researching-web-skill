@@ -15,7 +15,7 @@ Orchestrates Exa + Tabstack for hybrid search, parallel extraction, and structur
 Query → Classify → Search (parallel) → Score → Extract (parallel) → Synthesize → Verify → Output
 ```
 
-**Tools:** `mcp__exa__web_search_exa`, `mcp__tabstack__tabstack_search`, `mcp__tabstack__tabstack_extract_markdown`
+**Tools:** `mcp__exa__web_search_exa`, `mcp__exa__web_fetch_exa`; optional `mcp__tabstack__tabstack_search`, `mcp__tabstack__tabstack_extract_markdown`. Tool names differ between MCP server versions: use whichever search and page-reading tools are available, including built-in `WebSearch` / `WebFetch`.
 
 ## Progress Format
 
@@ -61,7 +61,7 @@ Show progress with real data at each step:
 | How-to | "how to", tutorial | 2-3 | Exa only |
 | Comparison | "vs", "compare", "best" | 5+ | Hybrid (Exa + Tabstack) |
 | Overview | "explain", "tell me about" | 3-5 | Hybrid |
-| Code/API | library, SDK, docs | 1-2 | `get_code_context_exa` |
+| Code/API | library, SDK, docs | 1-2 | Exa only, official docs first |
 
 ## Step 2: Search
 
@@ -81,7 +81,7 @@ Skip: SEO spam, paywalls, >2 years old (for tech).
 
 ## Step 4: Extract (Parallel)
 
-Call ALL extractions in single message using `mcp__tabstack__tabstack_extract_markdown`.
+Call ALL extractions in single message using `mcp__tabstack__tabstack_extract_markdown`; if it is unavailable, use `mcp__exa__web_fetch_exa` or `WebFetch`.
 
 If extraction fails: "⚠️ {url} failed, continuing with others"
 
